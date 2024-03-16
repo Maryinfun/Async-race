@@ -1,0 +1,28 @@
+.puzzle-button {
+  font-size: 1.7rem;
+  box-shadow: $box-shadow-input;
+  background: $button-gradient;
+  color: $text-color;
+  border: none;
+  border-radius: 13px;
+  width: 250px;
+  height: 75px;
+  cursor: pointer;
+  padding: 0 15px 0 15px;
+  transition: box-shadow 0.2s;
+  &:hover {
+    box-shadow: $box-shadow-hover;
+  }
+  &:active {
+    box-shadow: none;
+  }
+  &:disabled {
+    box-shadow: none;
+    color: $text-color-input;
+    &:hover {
+    cursor: default;
+    box-shadow: none;
+    color: $text-color-input;
+    }
+  }
+}

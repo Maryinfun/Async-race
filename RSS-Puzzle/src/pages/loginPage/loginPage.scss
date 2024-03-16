@@ -1,0 +1,24 @@
+.login-page {
+    margin: auto;
+    // width: 100%;
+    // max-width: 1280px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+}
+.wrapper__input {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.wrapper__input-tips {
+    scale: 0;
+    color: $tips-color;
+}
+.tips-show {
+    scale: 1;
+}

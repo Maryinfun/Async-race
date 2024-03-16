@@ -1,0 +1,51 @@
+.game-page {
+    margin: auto;
+    width: 100%;
+    // max-width: 1440px;
+  }
+  .game-page__wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+  }
+  .wrapper__main {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+  }
+  .wrapper__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5rem;
+  }
+  .main__sentence-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    // min-width: 760px;
+    justify-content: center;
+    gap: 1rem;
+}
+  .main__word-card {
+    border: 1px solid black;
+    padding: 15px;
+    background: $bg-light;
+  }
+  .word-card_moved {
+    flex-grow: 1;
+  }
+  .main__image-wrapper {
+    background: linear-gradient(-5deg, rgb(0 214 160), rgb(30 17 115));
+    width: fit-content;
+    min-width: 35rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .image-wrapper__inner-line {
+    display: flex;
+    height: 2.5rem
+  }
