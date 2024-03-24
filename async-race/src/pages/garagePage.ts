@@ -107,65 +107,9 @@ class MainGaragePage {
     controlBlock.append(raceButton, resetButton, generateCarsButton);
     controlWrapper.append(carCreatingBlock, carUpdatingBlock, controlBlock);
     main.append(controlWrapper, title, pagesNumber)
+    // body.append(main)
     return [controlWrapper, title, pagesNumber];
   }
 }
 
 export default MainGaragePage;
-// export const trackDrawer = (
-//   id: number,
-//   carColor: string,
-//   carMake: string,
-
-//   carModel?: string
-// ): void => {
-//   const main = new UiComponents();
-//   const wrapper = new UiComponents();
-
-//   const trackWrapper: HTMLElement = document.querySelector(
-//     ".trackWrapper"
-//   ) as HTMLElement;
-//   const raceTrack: HTMLElement = addHtmlElement(
-//     "div",
-//     "race-track",
-//     "",
-//     "",
-//     `${id}`
-//   );
-//   const carFullName: string = carModel ? `${carMake} ${carModel}` : carMake;
-//   const car: HTMLOrSVGImageElement = addHtmlElement(
-//     "div",
-//     "car-image"
-//   ) as HTMLOrSVGImageElement;
-//   const btnStop: HTMLButtonElement = addHtmlElement(
-//     "button",
-//     "race-track__button  btnStop",
-//     "STOP"
-//   ) as HTMLButtonElement;
-
-//   car.innerHTML = baseValue.iconCar;
-
-//   raceTrack.appendChild(
-//     addHtmlElement("button", "race-track__button btnStart", "GO")
-//   );
-//   raceTrack.appendChild(btnStop);
-//   btnStop.disabled = true;
-//   raceTrack.appendChild(
-//     addHtmlElement("button", "race-track__button btnSelect", "Select")
-//   );
-//   raceTrack.appendChild(
-//     addHtmlElement("button", "race-track__button btnRemove", "Remove")
-//   );
-//   raceTrack.appendChild(
-//     addHtmlElement("span", "race-track__car-fullName", `${carFullName}`)
-//   );
-//   raceTrack.appendChild(car);
-//   car.appendChild(
-//     addHtmlElement("span", "race-track__finishFlag", String.fromCharCode(9873))
-//   );
-
-//   trackWrapper.appendChild(raceTrack);
-//   (
-//     raceTrack.children[5].children[0].children[2].children[0] as HTMLElement
-//   ).style.fill = carColor;
-// };

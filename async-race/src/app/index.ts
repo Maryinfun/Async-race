@@ -1,4 +1,4 @@
-import addHeader from "../components/baseComponents/header/header";
+import { addHeader } from "../components/baseComponents/header/header";
 import addFooter from "../components/baseComponents/footer/footer";
 import addMain from "../components/baseComponents/main/main";
 import MainGaragePage from "../pages/garagePage";
