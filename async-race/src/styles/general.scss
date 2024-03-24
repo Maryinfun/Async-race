@@ -21,6 +21,7 @@ body {
   width: 100%;
   min-width: 768px;
   display: flex;
+  gap: 2rem;
   flex-direction: column;
   justify-content: space-between;
   background-color: #555555e8;
@@ -39,14 +40,12 @@ body {
 //     z-index: -1;
 //   }
 h1 {
-  font-size: 3rem;
-  text-align: center;
+  font-size: 2rem;
   margin: 0;
   // text-shadow: $box-shadow-input;
 }
 h2 {
-  font-size: 2rem;
-  text-align: center;
+  font-size: 1.5rem;
   margin: 0;
 }
 //   input {

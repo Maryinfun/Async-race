@@ -1,0 +1,13 @@
+.main__control-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.car-creating-block,
+.car-updating-block,
+.control-panel-block {
+  display: flex;
+  gap: 1rem;
+}

@@ -11,18 +11,14 @@ const addHeader = (body: HTMLElement) => {
     "to-garage-button",
     true,
     undefined,
-    "GARAGE",
-    undefined,
-    undefined
+    "GARAGE"
   ) as HTMLButtonElement;
   const winnersButton: HTMLButtonElement = winnersBtnElement.createElement(
     "button",
     "to-winners-button",
     false,
     undefined,
-    "WINNERS",
-    undefined,
-    undefined
+    "WINNERS"
   ) as HTMLButtonElement;
   header.append(garageButton, winnersButton);
   body.append(header);

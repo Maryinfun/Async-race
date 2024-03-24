@@ -12,18 +12,14 @@ const addFooter = (body: HTMLElement) => {
       "to-previous-page-button",
       true,
       undefined,
-      "Previous",
-      undefined,
-      undefined
+      "Previous"
     ) as HTMLButtonElement;
     const nextButton: HTMLButtonElement = nextBtnElement.createElement(
       "button",
       "to-next-page-button",
       true,
       undefined,
-      "Next",
-      undefined,
-      undefined
+      "Next"
     ) as HTMLButtonElement;
     footer.append(prevButton, nextButton);
     body.append(footer);
