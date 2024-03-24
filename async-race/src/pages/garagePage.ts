@@ -1,15 +1,18 @@
 import { UiComponents } from "../components/uiComponents";
-import './garagePage.scss'
+import "./garagePage.scss";
+import CarsList from "../components/carsList/carsList";
 
 class MainGaragePage {
   uiComponents: UiComponents;
   body: HTMLElement;
+  carsList: CarsList;
   constructor() {
     this.uiComponents = new UiComponents();
     this.body = document.body;
+    this.carsList = new CarsList();
   }
 
-  render(body: HTMLElement) {
+  async render(body: HTMLElement) {
     const main: HTMLElement = document.querySelector(".main") as HTMLElement;
     const controlWrapper = this.uiComponents.createElement(
       "div",
@@ -96,8 +99,8 @@ class MainGaragePage {
       undefined,
       "generate"
     );
-    const title = this.uiComponents.createElement('h1', 'main__title', undefined, undefined, 'GARAGE(4)')
-    const pagesNumber = this.uiComponents.createElement('h2', 'main__pages-number', undefined, undefined, 'Page #1')
+    // const title = this.uiComponents.createElement('h1', 'main__title', undefined, undefined, 'GARAGE(4)')
+    // const pagesNumber = this.uiComponents.createElement('h2', 'main__pages-number', undefined, undefined, 'Page #1')
 
     // const trackWrapper: HTMLElement = document.querySelector(
     //   ".main__track-wrapper"
@@ -106,9 +109,9 @@ class MainGaragePage {
     carUpdatingBlock.append(carNameUpdate, carColorUpdate, updateButton);
     controlBlock.append(raceButton, resetButton, generateCarsButton);
     controlWrapper.append(carCreatingBlock, carUpdatingBlock, controlBlock);
-    main.append(controlWrapper, title, pagesNumber)
+    main.append(controlWrapper, await this.carsList.render());
     // body.append(main)
-    return [controlWrapper, title, pagesNumber];
+    return [controlWrapper];
   }
 }
 

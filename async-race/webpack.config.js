@@ -64,7 +64,7 @@ module.exports = {
     new HtmlWebpackPlugin({
       filename: './index.html',
       template: './src/index.html',
-      favicon: './src/assets/icon.png',
+      favicon: './src/assets/images/icon.png',
     }),
     new MiniCssExtractPlugin({ filename: 'main.css' }),
   ],
@@ -72,6 +72,6 @@ module.exports = {
   devtool: 'source-map',
   devServer: {
     compress: true,
-    port: 3000,
+    port: 4000,
   },
 };

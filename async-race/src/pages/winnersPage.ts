@@ -23,7 +23,7 @@ class MainWinnersPage {
 
     tableDataNames.append(number, car, name, wins, bestTime)
     main.append(title, pagesNumber, tableDataNames)
-    return [title, pagesNumber];
+    return main;
   }
 }
 
