@@ -1,6 +1,7 @@
 import { UiComponents } from "../../uiComponents";
 import "./header.scss";
 import MainGaragePage from "../../../pages/garagePage";
+import MainWinnersPage from "../../../pages//winnersPage";
 
 export const addHeader = (body: HTMLElement) => {
   const headerElement = new UiComponents();
@@ -26,9 +27,14 @@ export const addHeader = (body: HTMLElement) => {
   body.append(header);
 };
 
-export const clickWinnersButton = () => {
+export function clickWinnersButton() {
+const winnersPagePart = new MainWinnersPage();
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;
+  if (main?.childNodes) {
+    main.innerHTML = "";
+  }
+
   const garageBth: HTMLButtonElement = document.querySelector(
     ".to-garage-button"
   ) as HTMLButtonElement;
@@ -36,15 +42,14 @@ export const clickWinnersButton = () => {
     ".to-winners-button"
   ) as HTMLButtonElement;
 
-  if (main?.innerHTML) {
-    main.innerHTML = "";
-  }
   winnersBth.disabled = true;
   garageBth.disabled = false;
+  winnersPagePart.render(main)
+
 };
-export const clickGarageButton = () => {
+
+export function clickGarageButton() {
     const garagePagePart = new MainGaragePage();
-    const body = document.body;
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;
   const garageBth: HTMLButtonElement = document.querySelector(
@@ -59,5 +64,5 @@ export const clickGarageButton = () => {
   }
   winnersBth.disabled = false;
   garageBth.disabled = true;
-  garagePagePart.render(body)
+  garagePagePart.render(main)
 };

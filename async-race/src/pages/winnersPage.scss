@@ -1,0 +1,16 @@
+.main__table {
+  display: flex;
+  background: aquamarine;
+  width: fit-content;
+}
+
+.main__table div {
+    padding: 5px 10px;
+    border: 2px solid #5a5a5a;
+    width: max-content;
+    width: 130px;
+}
+
+.main__table div:last-child {
+    width: 241px;
+}
