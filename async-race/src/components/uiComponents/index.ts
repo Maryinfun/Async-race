@@ -1,3 +1,5 @@
+import './button.scss';
+
 export class UiComponents {
   createElement(
     tag: string,

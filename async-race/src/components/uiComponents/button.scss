@@ -1,0 +1,64 @@
+.button {
+  position: relative;
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid #ffffff; /* Внешний бордер */
+  font-size: 1.2rem;
+  width: 175px;
+  height: 50px;
+  cursor: pointer;
+    &:hover {
+    box-shadow: $box-shadow-hover;
+  }
+  &:active {
+    box-shadow: none;
+  }
+  &:disabled {
+    box-shadow: none;
+    color: $text-color-input;
+    &:hover {
+    cursor: default;
+    box-shadow: none;
+    color: $text-color-input;
+    }
+  }
+
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  top: -4px; /* Расположение внутреннего бордера */
+  left: -4px; /* Расположение внутреннего бордера */
+  right: -4px; /* Расположение внутреннего бордера */
+  bottom: -4px; /* Расположение внутреннего бордера */
+  border: 2px solid rgb(255, 255, 255); /* Внутренний бордер */
+}
+// .button {
+//   font-size: 1.7rem;
+// //   box-shadow: $box-shadow-input;
+// //   background: $button-gradient;
+// //   color: $text-color;
+//   border: none;
+//   border-radius: 13px;
+//   width: 250px;
+//   height: 75px;
+//   cursor: pointer;
+//   padding: 0 15px 0 15px;
+//   transition: box-shadow 0.2s;
+//   &:hover {
+//     // box-shadow: $box-shadow-hover;
+//   }
+//   &:active {
+//     box-shadow: none;
+//   }
+//   &:disabled {
+//     box-shadow: none;
+//     // color: $text-color-input;
+//     &:hover {
+//     cursor: default;
+//     box-shadow: none;
+//     // color: $text-color-input;
+//     }
+//   }
+// }
