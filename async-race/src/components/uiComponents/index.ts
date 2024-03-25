@@ -1,4 +1,5 @@
 import './button.scss';
+import { baseValue } from '../../assets/baseValue';
 
 export class UiComponents {
   createElement(
@@ -34,4 +35,30 @@ export class UiComponents {
     }
     return element;
   }
-}
+
+  createTrack(id: number, carColor: string, carFirstName: string, carLastName?: string): HTMLElement {    
+
+        const trackWrapper: HTMLElement = this.createElement('div', 'track__wrapper');
+        const raceTrack: HTMLElement = this.createElement('div', 'race-track', undefined, undefined, '', '', `${id}`);
+        const carFullName: string = carLastName ? `${carFirstName} ${carLastName}` : carFirstName;
+        const car: HTMLOrSVGImageElement = this.createElement('div', 'car-image') as HTMLOrSVGImageElement;
+        const btnGo: HTMLButtonElement = this.createElement('button', 'race-track__button  btnGo', false, undefined, 'A') as HTMLButtonElement;
+        const btnStop: HTMLButtonElement = this.createElement('button', 'race-track__button  btnStop', true, undefined, 'B') as HTMLButtonElement;
+        const btnSelect: HTMLButtonElement = this.createElement('button', 'race-track__button  btnSelect', false, undefined, 'Select') as HTMLButtonElement;
+        const btnRemove: HTMLButtonElement = this.createElement('button', 'race-track__button  btnRemove', false, undefined, 'Remove') as HTMLButtonElement;
+        const fullNameTable: HTMLElement = this.createElement('span', 'race-track__full-name-table', undefined, undefined, `${carFullName}`) as HTMLElement;
+        const flag: HTMLElement = this.createElement('span', 'race-track__finishFlag', undefined, undefined, String.fromCharCode(9873))
+
+        car.innerHTML = baseValue.iconCar;
+        
+        // car.setAttribute('fill', '#ff0000');
+    
+        raceTrack.append(btnGo, btnStop, btnSelect, btnRemove, fullNameTable, car);
+        car.append(flag)
+        
+    
+        trackWrapper.append(raceTrack);
+        return trackWrapper;
+        // (raceTrack.children[5].children[0].children[2].children[0] as HTMLElement).style.fill = carColor;
+    };
+  }

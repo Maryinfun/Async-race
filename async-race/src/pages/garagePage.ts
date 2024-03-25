@@ -12,8 +12,18 @@ class MainGaragePage {
     this.carsList = new CarsList();
   }
 
+  async updatePage() {
+    const main: HTMLElement = document.querySelector(".main") as HTMLElement;
+    const carListWrapper: HTMLElement | null =
+      document.querySelector(".car-list__wrapper");
+    carListWrapper?.remove();
+    main.append(await this.carsList.render());
+  }
+
   async render(body: HTMLElement) {
     const main: HTMLElement = document.querySelector(".main") as HTMLElement;
+
+    main.addEventListener("click", () => this.updatePage());
     const controlWrapper = this.uiComponents.createElement(
       "div",
       "main__control-wrapper"

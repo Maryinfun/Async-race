@@ -28,12 +28,10 @@ class CarsList {
     );
     const carsWrapper = this.uiComponents.createElement("div", "cars__wrapper");
     cars.forEach((car) => {
-      const carModel = this.uiComponents.createElement(
-        "h3",
-        "car",
-        undefined,
-        undefined,
-        `${car.name}`
+      const carModel = this.uiComponents.createTrack(
+        car.id,
+        car.color,
+        car.name
       );
       carsWrapper.append(carModel);
     });
