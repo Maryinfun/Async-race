@@ -30,7 +30,7 @@ export const addHeader = (body: HTMLElement) => {
 };
 
 export async function clickWinnersButton() {
-  console.log(await allCarsInGarage(baseValue.baseURL));
+//   console.log(await allCarsInGarage(baseValue.baseURL));
   const winnersPagePart = new MainWinnersPage();
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;

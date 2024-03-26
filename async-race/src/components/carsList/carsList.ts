@@ -1,13 +1,8 @@
 import { allCarsInGarage } from "../../api/garage";
-import { UiComponents } from "../uiComponents";
 import { baseValue } from "../../assets/baseValue";
+import CarTrack from "./carTrack";
 
-class CarsList {
-  uiComponents: UiComponents;
-  constructor() {
-    this.uiComponents = new UiComponents();
-  }
-
+class CarsList extends CarTrack {
   async render() {
     const wrapper = this.uiComponents.createElement("div", "car-list__wrapper");
     const cars = await allCarsInGarage(baseValue.baseURL);
@@ -28,7 +23,7 @@ class CarsList {
     );
     const carsWrapper = this.uiComponents.createElement("div", "cars__wrapper");
     cars.forEach((car) => {
-      const carModel = this.uiComponents.createTrack(
+      const carModel = this.renderTrack(
         car.id,
         car.color,
         car.name

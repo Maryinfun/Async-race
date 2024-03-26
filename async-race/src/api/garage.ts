@@ -16,6 +16,22 @@ export const allCarsInGarage = async (
 
 export const removeCarFromGarage = async (id: number): Promise<void> => {
   await fetch(`${baseValue.baseURL}/garage/${id}`, { method: "DELETE" });
-  console.log(6666666);
   await fetch(`${baseValue.baseURL}/winners/${id}`, { method: "DELETE" });
+};
+
+export const createCar = async (
+  url: string,
+  name: string,
+  color: string
+): Promise<void> => {
+  const serverReply = await fetch(`${url}/garage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name,
+      color,
+    }),
+  });
+  // const data = await serverReply.json()
+  // return data;
 };
