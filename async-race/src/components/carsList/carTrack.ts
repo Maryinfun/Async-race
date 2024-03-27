@@ -9,6 +9,26 @@ class CarTrack {
     this.uiComponents = new UiComponents();
   }
 
+  async pressRemoveBtn(id: number) {
+    const garagePage = new MainGaragePage();
+    try {
+      await removeCarFromGarage(id);
+      garagePage.updateCarList();
+    } catch (error) {
+      console.log((error as Error).message);
+    }
+  }
+
+  pressSelectBtn(id: number, name: string, color: string) {
+    const updateBlock = document.querySelector(".car-updating-block");
+    updateBlock?.setAttribute('idForUpdate', `${id}`)
+    updateBlock?.childNodes.forEach((child) => {
+      (child as HTMLInputElement).disabled = false;
+    });
+    (updateBlock?.childNodes[0] as HTMLInputElement).value = name;
+    (updateBlock?.childNodes[1] as HTMLInputElement).value = color;
+  }
+
   renderTrack(
     id: number,
     carColor: string,
@@ -53,7 +73,9 @@ class CarTrack {
       "button",
       "race-track__button  btnSelect",
       false,
-      undefined,
+      () => {
+        this.pressSelectBtn(id, carFirstName, carColor);
+      },
       "Select"
     ) as HTMLButtonElement;
     const btnRemove: HTMLButtonElement = this.uiComponents.createElement(
@@ -61,7 +83,7 @@ class CarTrack {
       "race-track__button  btnRemove",
       false,
       () => {
-        console.log(id);
+        this.pressRemoveBtn(id);
       },
       "Remove"
     ) as HTMLButtonElement;

@@ -2,6 +2,7 @@ import { UiComponents } from "../components/uiComponents";
 import "./garagePage.scss";
 import CarsList from "../components/carsList/carsList";
 import Control from "../components/control/control";
+import { removeCarFromGarage } from "../api/garage";
 
 class MainGaragePage {
   uiComponents: UiComponents;
@@ -15,7 +16,7 @@ class MainGaragePage {
     this.control = new Control();
   }
 
-  async updatePage() {
+  async updateCarList() {
     const main: HTMLElement = document.querySelector(".main") as HTMLElement;
     const carListWrapper: HTMLElement | null =
       document.querySelector(".car-list__wrapper");
@@ -27,6 +28,7 @@ class MainGaragePage {
     const main: HTMLElement = document.querySelector(".main") as HTMLElement;
     main.append(this.control.render(), await this.carsList.render());
   }
+
 }
 
 export default MainGaragePage;

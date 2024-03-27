@@ -13,7 +13,7 @@ export class UiComponents {
     innerMessage?: string,
     inputType?: string,
     idData?: string
-  ): HTMLElement {
+  ): HTMLElement | HTMLButtonElement | HTMLInputElement {
     const element: HTMLElement | HTMLButtonElement | HTMLInputElement =
       document.createElement(`${tag}`);
     element.className = className ? `${tag} ${className}` : `${tag}`;

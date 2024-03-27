@@ -1,11 +1,32 @@
-import { allCarsInGarage } from "../../api/garage";
+import { allCarsInGarage, createCar, updateCar } from "../../api/garage";
 import { UiComponents } from "../uiComponents";
 import { baseValue } from "../../assets/baseValue";
+import MainGaragePage from "../../pages/garagePage";
 
 class Control {
   uiComponents: UiComponents;
   constructor() {
     this.uiComponents = new UiComponents();
+  }
+
+  async pressCreateBtn(name: string, color: string) {
+    const garagePage = new MainGaragePage();
+    try {
+      await createCar(baseValue.baseURL, name, color);
+      garagePage.updateCarList();
+    } catch (error) {
+      console.log((error as Error).message);
+    }
+  }
+
+  async pressUpdateBtn(name: string, color: string, id: number) {
+    const garagePage = new MainGaragePage();
+    try {
+      await updateCar(name, color, id);
+      garagePage.updateCarList();
+    } catch (error) {
+      console.log((error as Error).message);
+    }
   }
 
   render() {
@@ -36,8 +57,13 @@ class Control {
     const createButton = this.uiComponents.createElement(
       "button",
       "car-creating-block__create-button",
-      true,
-      undefined,
+      false,
+      () => {
+        this.pressCreateBtn(
+          (carNameInput as HTMLInputElement).value,
+          (carColorInput as HTMLInputElement).value
+        );
+      },
       "create"
     );
 
@@ -65,7 +91,20 @@ class Control {
       "button",
       "car-updating-block__update-button",
       true,
-      undefined,
+      () => {
+        const idForUpdate: string | null =
+          carUpdatingBlock.getAttribute("idforupdate");
+
+        this.pressUpdateBtn(
+          (carNameUpdate as HTMLInputElement).value,
+          (carColorUpdate as HTMLInputElement).value,
+          idForUpdate ? +idForUpdate : 0
+        );
+
+        carUpdatingBlock.childNodes.forEach((child) => {
+          (child as HTMLInputElement).disabled = true;
+        });
+      },
       "update"
     );
 

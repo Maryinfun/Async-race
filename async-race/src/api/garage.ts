@@ -32,6 +32,19 @@ export const createCar = async (
       color,
     }),
   });
-  // const data = await serverReply.json()
-  // return data;
+};
+
+export const updateCar = async (
+  name: string,
+  color: string,
+  id: number
+): Promise<void> => {
+  await fetch(`${baseValue.baseURL}/garage/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+        name,
+        color
+    })
+  });
 };

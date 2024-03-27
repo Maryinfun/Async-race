@@ -23,11 +23,7 @@ class CarsList extends CarTrack {
     );
     const carsWrapper = this.uiComponents.createElement("div", "cars__wrapper");
     cars.forEach((car) => {
-      const carModel = this.renderTrack(
-        car.id,
-        car.color,
-        car.name
-      );
+      const carModel = this.renderTrack(car.id, car.color, car.name);
       carsWrapper.append(carModel);
     });
     wrapper.append(title, pagesNumber, carsWrapper);
