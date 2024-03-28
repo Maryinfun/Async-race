@@ -1,3 +1,4 @@
+import { CarIdentifier } from "src/types/types";
 import { allCarsInGarage } from "../../api/garage";
 import { baseValue } from "../../assets/baseValue";
 import CarTrack from "./carTrack";
@@ -5,21 +6,39 @@ import CarTrack from "./carTrack";
 class CarsList extends CarTrack {
   async render() {
     const wrapper = this.uiComponents.createElement("div", "car-list__wrapper");
-    const cars = await allCarsInGarage(baseValue.baseURL);
-
+    const carsData = await allCarsInGarage(
+      baseValue.currentPagesNumber,
+      baseValue.tracksPerPage
+    );
+    const cars: CarIdentifier[] = carsData.data;
+    const carsCounter: string | null = carsData.carsCounter;
+    const nextButton: HTMLButtonElement = document.querySelector(
+      ".to-next-page-button"
+    ) as HTMLButtonElement;
+    if (carsCounter) {
+      baseValue.carsCounter = +carsCounter;
+      if (
+        baseValue.currentPagesNumber * baseValue.tracksPerPage <
+        baseValue.carsCounter
+      ) {
+        nextButton.disabled = false;
+      } else {
+        nextButton.disabled = true;
+      }
+    }
     const title = this.uiComponents.createElement(
       "h1",
       "main__title",
       undefined,
       undefined,
-      `GARAGE(${cars.length})`
+      `GARAGE(${carsCounter})`
     );
     const pagesNumber = this.uiComponents.createElement(
       "h2",
       "main__pages-number",
       undefined,
       undefined,
-      "Page #1"
+      `Page #${baseValue.currentPagesNumber}`
     );
     const carsWrapper = this.uiComponents.createElement("div", "cars__wrapper");
     cars.forEach((car) => {
@@ -27,6 +46,7 @@ class CarsList extends CarTrack {
       carsWrapper.append(carModel);
     });
     wrapper.append(title, pagesNumber, carsWrapper);
+
     return wrapper;
   }
 }

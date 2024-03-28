@@ -12,7 +12,7 @@ class Control {
   async pressCreateBtn(name: string, color: string) {
     const garagePage = new MainGaragePage();
     try {
-      await createCar(baseValue.baseURL, name, color);
+      await createCar(name, color);
       garagePage.updateCarList();
     } catch (error) {
       console.log((error as Error).message);
@@ -24,6 +24,20 @@ class Control {
     try {
       await updateCar(name, color, id);
       garagePage.updateCarList();
+    } catch (error) {
+      console.log((error as Error).message);
+    }
+  }
+
+  async pressGenerateBtn() {
+    const garagePage = new MainGaragePage();
+    try {
+      const carGenerateNumber: number = 5;
+      for (let i = 0; i < carGenerateNumber; i++) {
+        await createCar(baseValue.chooseName(), baseValue.chooseColor());
+      }
+      garagePage.updateCarList();
+
     } catch (error) {
       console.log((error as Error).message);
     }
@@ -130,7 +144,9 @@ class Control {
       "button",
       "control-panel-block__generate-button",
       false,
-      undefined,
+      () => {
+        this.pressGenerateBtn()
+      },
       "generate"
     );
     // const title = this.uiComponents.createElement('h1', 'main__title', undefined, undefined, 'GARAGE(4)')

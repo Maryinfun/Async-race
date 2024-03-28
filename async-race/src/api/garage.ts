@@ -1,17 +1,23 @@
 import { baseValue } from "../assets/baseValue";
 import { CarIdentifier } from "../types/types";
 
+interface CarsData {
+  data: CarIdentifier[];
+  carsCounter: string | null;
+}
+
 export const allCarsInGarage = async (
-  url: string,
+  //   url: string,
   page?: number,
   limit?: number
-): Promise<CarIdentifier[]> => {
+): Promise<CarsData> => {
   const path = page
-    ? `${url}/garage?_page=${page}&_limit=${limit}`
-    : `${url}/garage`;
+    ? `${baseValue.baseURL}/garage?_page=${page}&_limit=${limit}`
+    : `${baseValue.baseURL}/garage`;
   const response = await fetch(path);
-  const data = await response.json();
-  return data;
+  const data: CarIdentifier[] = await response.json();
+  const carsCounter: string | null = response.headers.get("X-Total-Count");
+  return { data, carsCounter };
 };
 
 export const removeCarFromGarage = async (id: number): Promise<void> => {
@@ -20,11 +26,11 @@ export const removeCarFromGarage = async (id: number): Promise<void> => {
 };
 
 export const createCar = async (
-  url: string,
+  //   url: string,
   name: string,
   color: string
 ): Promise<void> => {
-  const serverReply = await fetch(`${url}/garage`, {
+  const serverReply = await fetch(`${baseValue.baseURL}/garage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -43,8 +49,8 @@ export const updateCar = async (
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-        name,
-        color
-    })
+      name,
+      color,
+    }),
   });
 };

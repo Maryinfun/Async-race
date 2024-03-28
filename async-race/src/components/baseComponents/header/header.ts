@@ -2,7 +2,6 @@ import { UiComponents } from "../../uiComponents";
 import "./header.scss";
 import MainGaragePage from "../../../pages/garagePage";
 import MainWinnersPage from "../../../pages//winnersPage";
-import { allCarsInGarage } from "../../../api/garage";
 import {baseValue} from "../../../assets/baseValue"
 
 export const addHeader = (body: HTMLElement) => {
@@ -30,7 +29,6 @@ export const addHeader = (body: HTMLElement) => {
 };
 
 export async function clickWinnersButton() {
-//   console.log(await allCarsInGarage(baseValue.baseURL));
   const winnersPagePart = new MainWinnersPage();
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;
