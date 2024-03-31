@@ -1,22 +1,17 @@
 import { UiComponents } from "../components/uiComponents";
 import { allWinners } from "../api/winners";
-import WinnersTableHeader from "../components/control/winnersTableHeader";
-// import Winner from "../components/winnersList/winner";
-
 import "./winnersPage.scss";
 import { CarIdentifier, WinnersIdentifier } from "../types/types";
-import { CarsData, allCarsInGarage, getCar } from "../api/garage";
+import { allCarsInGarage } from "../api/garage";
 import { baseValue } from "../assets/baseValue";
 
 class MainWinnersPage {
   uiComponents: UiComponents;
   body: HTMLElement;
-  //   winner: Winner;
 
   constructor() {
     this.uiComponents = new UiComponents();
     this.body = document.body;
-    // this.winner = new Winner();
   }
 
   getTitle(winners = 0, page = 1) {

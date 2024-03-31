@@ -2,7 +2,6 @@ import MainGaragePage from "../../pages/garagePage";
 import { removeCarFromGarage } from "../../api/garage";
 import { baseValue } from "../../assets/baseValue";
 import { UiComponents } from "../uiComponents";
-import MainWinnersPage from "../../pages/winnersPage";
 
 class CarTrack {
   uiComponents: UiComponents;

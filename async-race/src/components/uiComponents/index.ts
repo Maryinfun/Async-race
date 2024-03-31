@@ -1,7 +1,4 @@
 import "./button.scss";
-import { baseValue } from "../../assets/baseValue";
-import { removeCarFromGarage } from "../../api/garage";
-// import { clickRemoveButton } from "../../components/baseComponents/main/main";
 
 export class UiComponents {
   createElement(

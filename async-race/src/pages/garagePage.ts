@@ -2,7 +2,6 @@ import { UiComponents } from "../components/uiComponents";
 import "./garagePage.scss";
 import CarsList from "../components/carsList/carsList";
 import Control from "../components/control/control";
-import { removeCarFromGarage } from "../api/garage";
 
 class MainGaragePage {
   uiComponents: UiComponents;

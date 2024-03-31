@@ -34,7 +34,7 @@ export const createCar = async (
   name: string,
   color: string
 ): Promise<void> => {
-  const serverReply = await fetch(`${baseValue.baseURL}/garage`, {
+  await fetch(`${baseValue.baseURL}/garage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

@@ -11,3 +11,20 @@
   display: flex;
   gap: 1rem;
 }
+.race-track {
+    border-bottom: 2px dotted;
+    height: 99px;
+  }
+.car-image {
+    position: relative;
+  }
+  .car-image svg {
+    position: absolute;
+  }
+.race-track__finishFlag {
+    color: $flag-color;
+    position: absolute;
+    right: 130px;
+    scale: 2;
+    top: 21px;
+}
