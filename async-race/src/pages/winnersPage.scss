@@ -1,16 +1,23 @@
 .main__table {
   display: flex;
+  flex-direction: column;
   background: aquamarine;
   width: fit-content;
 }
-
-.main__table div {
-    padding: 5px 10px;
-    border: 2px solid #5a5a5a;
-    width: max-content;
+.table__column-names div {
     width: 130px;
 }
 
-.main__table div:last-child {
-    width: 241px;
+// .main__table div:last-child {
+//     width: 241px;
+// }
+.table__column-names {
+    display: flex;
+}
+.winner__wrap {
+    display: flex;
+    align-items: center;
+}
+.winner__wrap div {    width: 130px;
+    width: 130px;
 }

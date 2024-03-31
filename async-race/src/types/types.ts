@@ -27,14 +27,15 @@ export interface IBaseValue {
 //   checkNextBtnDis: () => boolean;
   tracksPerPage: number;
   currentPagesNumber: number;
-  currentWinnersPagesNumber: string;
+  winnersPerPage: number;
+  currentWinnersPagesNumber: number;
   raceRecord: racingCarParams[];
   winnersInfo: boolean;
   sortWay: string;
   carsCounter: number;
 }
 
-export type Winners = {
+export type WinnersIdentifier = {
   id: number;
   wins: number;
   time: number;

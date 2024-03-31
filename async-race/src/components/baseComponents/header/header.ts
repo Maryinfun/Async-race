@@ -45,7 +45,7 @@ export async function clickWinnersButton() {
 
   winnersBth.disabled = true;
   garageBth.disabled = false;
-  winnersPagePart.render(main);
+  winnersPagePart.updateWinnersData();
 }
 
 export function clickGarageButton() {

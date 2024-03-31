@@ -44,14 +44,10 @@ export const baseValue: IBaseValue = {
     }
     return colorCode;
   },
-//   checkNextBtnDis: function () {
-//     console.log(this.carsCounter)
-//     // console.log((this.carsCounter - this.currentPagesNumber*this.tracksPerPage) <= 7)
-//     return (this.carsCounter - this.currentPagesNumber*this.tracksPerPage) <= 7;
-//   },
   tracksPerPage: 7,
   currentPagesNumber: 1,
-  currentWinnersPagesNumber: "1",
+  winnersPerPage: 10,
+  currentWinnersPagesNumber: 1,
   raceRecord: [],
   winnersInfo: false,
   sortWay: "",

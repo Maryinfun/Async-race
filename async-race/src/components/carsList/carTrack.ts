@@ -2,6 +2,7 @@ import MainGaragePage from "../../pages/garagePage";
 import { removeCarFromGarage } from "../../api/garage";
 import { baseValue } from "../../assets/baseValue";
 import { UiComponents } from "../uiComponents";
+import MainWinnersPage from "../../pages/winnersPage";
 
 class CarTrack {
   uiComponents: UiComponents;
@@ -21,7 +22,7 @@ class CarTrack {
 
   pressSelectBtn(id: number, name: string, color: string) {
     const updateBlock = document.querySelector(".car-updating-block");
-    updateBlock?.setAttribute('idForUpdate', `${id}`)
+    updateBlock?.setAttribute("idForUpdate", `${id}`);
     updateBlock?.childNodes.forEach((child) => {
       (child as HTMLInputElement).disabled = false;
     });

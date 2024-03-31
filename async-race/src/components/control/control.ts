@@ -149,12 +149,6 @@ class Control {
       },
       "generate"
     );
-    // const title = this.uiComponents.createElement('h1', 'main__title', undefined, undefined, 'GARAGE(4)')
-    // const pagesNumber = this.uiComponents.createElement('h2', 'main__pages-number', undefined, undefined, 'Page #1')
-
-    // const trackWrapper: HTMLElement = document.querySelector(
-    //   ".main__track-wrapper"
-    // ) as HTMLElement;
     carCreatingBlock.append(carNameInput, carColorInput, createButton);
     carUpdatingBlock.append(carNameUpdate, carColorUpdate, updateButton);
     controlBlock.append(raceButton, resetButton, generateCarsButton);

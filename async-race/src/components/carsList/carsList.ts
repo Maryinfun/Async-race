@@ -6,15 +6,22 @@ import CarTrack from "./carTrack";
 class CarsList extends CarTrack {
   async render() {
     const wrapper = this.uiComponents.createElement("div", "car-list__wrapper");
+    if (wrapper.childNodes.length) {
+      wrapper.innerHTML = "";
+    }
     const carsData = await allCarsInGarage(
       baseValue.currentPagesNumber,
       baseValue.tracksPerPage
     );
     const cars: CarIdentifier[] = carsData.data;
     const carsCounter: string | null = carsData.carsCounter;
+    const prevButton: HTMLButtonElement = document.querySelector(
+      ".to-previous-page-button"
+    ) as HTMLButtonElement;
     const nextButton: HTMLButtonElement = document.querySelector(
       ".to-next-page-button"
     ) as HTMLButtonElement;
+    prevButton.disabled = baseValue.currentPagesNumber === 1 ? true : false;
     if (carsCounter) {
       baseValue.carsCounter = +carsCounter;
       if (

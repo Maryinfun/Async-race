@@ -1,11 +1,15 @@
 import { baseValue } from "../assets/baseValue";
 import { CarIdentifier } from "../types/types";
 
-interface CarsData {
+export interface CarsData {
   data: CarIdentifier[];
   carsCounter: string | null;
 }
-
+export const getCar = async (id: number): Promise<CarIdentifier[]> => {
+    const response = await fetch(`${baseValue.baseURL}/garage/${id}`)
+const data: CarIdentifier[] = await response.json();
+return data; 
+}
 export const allCarsInGarage = async (
   //   url: string,
   page?: number,
