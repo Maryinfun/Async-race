@@ -2,6 +2,8 @@ import MainGaragePage from "../../pages/garagePage";
 import { removeCarFromGarage } from "../../api/garage";
 import { baseValue } from "../../assets/baseValue";
 import { UiComponents } from "../uiComponents";
+import { CarRaceProfile } from "../../types/types";
+import { drivingStatus, startStopEngine } from "../../api/engine";
 
 class CarTrack {
   uiComponents: UiComponents;
@@ -27,6 +29,120 @@ class CarTrack {
     });
     (updateBlock?.childNodes[0] as HTMLInputElement).value = name;
     (updateBlock?.childNodes[1] as HTMLInputElement).value = color;
+  }
+
+  async startRace(id: number) {
+    const raceButton: HTMLButtonElement = document.querySelector(
+      ".control-panel-block__race-button"
+    ) as HTMLButtonElement;
+    const raceTrack: HTMLElement = document.getElementById(
+      `${id}`
+    ) as HTMLElement;
+    raceButton.disabled = true;
+    const btnStart: HTMLButtonElement = raceTrack
+      .children[0] as HTMLButtonElement;
+    const btnStop: HTMLButtonElement = raceTrack
+      .children[1] as HTMLButtonElement;
+    const btnSelect: HTMLButtonElement = raceTrack
+      .children[2] as HTMLButtonElement;
+    const btnRemove: HTMLButtonElement = raceTrack
+      .children[3] as HTMLButtonElement;
+
+    btnStart.disabled = true;
+    btnSelect.disabled = true;
+    btnRemove.disabled = true;
+
+    const { velocity, distance } = await startStopEngine(id, "started");
+
+    const widthCar = 100;
+    const car: HTMLElement = raceTrack.children[5].children[0] as HTMLElement;
+    const carName = (raceTrack.children[4] as HTMLElement).innerText;
+    const startPoint = "0px";
+    const endPoint = `${+(raceTrack.children[5] as HTMLElement).offsetWidth - widthCar}px`;
+    const racingTime: number = distance / velocity;
+    const carAnimation: Animation = car.animate(
+      [{ left: startPoint }, { left: endPoint }],
+      {
+        duration: racingTime,
+        fill: "forwards",
+      }
+    );
+    baseValue.animation.push({ id, carAnimation });
+    btnStop.disabled = false;
+    try {
+      await drivingStatus(id);
+      if (!baseValue.raceRecord && baseValue.raceProgress) {
+        baseValue.raceRecord = {
+          id: +id,
+          name: carName,
+          time: +(racingTime / 1000).toFixed(2),
+        };
+        console.log("ВЫВОДИМ МОДАЛКУ С РЕЗУЛЬТАТОМ");
+      }
+    } catch (error) {
+      const stoppedCarShiftLeft = 35;
+      car.style.left = `${car.getBoundingClientRect().left - stoppedCarShiftLeft}px`;
+      carAnimation.cancel();
+    }
+  }
+
+  async stopRace(id: number) {
+    const raceTrack: HTMLElement = document.getElementById(
+      `${id}`
+    ) as HTMLElement;
+    const car: HTMLElement = raceTrack.children[5].children[0] as HTMLElement;
+    const btnStart: HTMLButtonElement = raceTrack
+      .children[0] as HTMLButtonElement;
+    const btnStop: HTMLButtonElement = raceTrack
+      .children[1] as HTMLButtonElement;
+    const btnSelect: HTMLButtonElement = raceTrack
+      .children[2] as HTMLButtonElement;
+    const btnRemove: HTMLButtonElement = raceTrack
+      .children[3] as HTMLButtonElement;
+
+    btnStop.disabled = true;
+    await startStopEngine(id, "stopped");
+    baseValue.animation.forEach((animation) => {
+      animation.id === id && animation.carAnimation.cancel();
+      car.style.left = "0px";
+    });
+    btnStart.disabled = false;
+    btnSelect.disabled = false;
+    btnRemove.disabled = false;
+
+    // const widthCar = 100;
+    // const car: HTMLElement = raceTrack.children[5].children[0] as HTMLElement;
+    // const carName = (raceTrack.children[4] as HTMLElement).innerText;
+    // const startPoint = "0px";
+    // const endPoint = `${+(raceTrack.children[5] as HTMLElement).offsetWidth - widthCar}px`;
+    // const racingTime: number = distance / velocity;
+    // const carAnimation: Animation = car.animate(
+    //   [{ left: startPoint }, { left: endPoint }],
+    //   {
+    //     duration: racingTime,
+    //     fill: "forwards",
+    //   }
+    // );
+    // baseValue.animation.push(carAnimation);
+    // btnStart.disabled = true;
+    // btnSelect.disabled = true;
+    // btnRemove.disabled = true;
+    // btnStop.disabled = false;
+    // try {
+    //   await drivingStatus(id);
+    //   if (!baseValue.raceRecord && baseValue.raceProgress) {
+    //     baseValue.raceRecord = {
+    //       id: +id,
+    //       name: carName,
+    //       time: +(racingTime / 1000).toFixed(2),
+    //     };
+    //     console.log("ВЫВОДИМ МОДАЛКУ С РЕЗУЛЬТАТОМ");
+    //   }
+    // } catch (error) {
+    //   const stoppedCarShiftLeft = 35;
+    //   car.style.left = `${car.getBoundingClientRect().left - stoppedCarShiftLeft}px`;
+    //   carAnimation.cancel();
+    // }
   }
 
   renderTrack(
@@ -59,14 +175,18 @@ class CarTrack {
       "button",
       "race-track__button  btnGo",
       false,
-      undefined,
+      () => {
+        this.startRace(id);
+      },
       "A"
     ) as HTMLButtonElement;
     const btnStop: HTMLButtonElement = this.uiComponents.createElement(
       "button",
       "race-track__button  btnStop",
       true,
-      undefined,
+      () => {
+        this.stopRace(id);
+      },
       "B"
     ) as HTMLButtonElement;
     const btnSelect: HTMLButtonElement = this.uiComponents.createElement(

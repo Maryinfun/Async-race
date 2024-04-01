@@ -2,11 +2,50 @@ import { allCarsInGarage, createCar, updateCar } from "../../api/garage";
 import { UiComponents } from "../uiComponents";
 import { baseValue } from "../../assets/baseValue";
 import MainGaragePage from "../../pages/garagePage";
+import CarTrack from "../carsList/carTrack";
 
 class Control {
   uiComponents: UiComponents;
+  carTrack: CarTrack;
+
   constructor() {
     this.uiComponents = new UiComponents();
+    this.carTrack = new CarTrack();
+  }
+
+  async pressRaceBtn(
+    raceButton: HTMLButtonElement,
+    resetButton: HTMLButtonElement
+  ) {
+    raceButton.disabled = true;
+    resetButton.disabled = true;
+    baseValue.raceProgress = true;
+    const raceTracks: NodeListOf<Element> =
+      document.querySelectorAll(".race-track");
+    const promises = [...raceTracks].map((raceTrack) =>
+      this.carTrack.startRace(+raceTrack.id)
+    );
+    await Promise.all(promises);
+    resetButton.disabled = false;
+  }
+
+  async pressResetBtn(
+    raceButton: HTMLButtonElement,
+    resetButton: HTMLButtonElement
+  ) {
+    raceButton.disabled = true;
+    resetButton.disabled = true;
+    baseValue.raceProgress = false;
+    baseValue.raceRecord = null;
+    const raceTracks: NodeListOf<Element> =
+      document.querySelectorAll(".race-track");
+
+    const promises = [...raceTracks].map((raceTrack) =>
+      this.carTrack.stopRace(+raceTrack.id)
+    );
+    await Promise.all(promises);
+    raceButton.disabled = false;
+    resetButton.disabled = false;
   }
 
   async pressCreateBtn(name: string, color: string) {
@@ -37,7 +76,6 @@ class Control {
         await createCar(baseValue.chooseName(), baseValue.chooseColor());
       }
       garagePage.updateCarList();
-
     } catch (error) {
       console.log((error as Error).message);
     }
@@ -130,14 +168,24 @@ class Control {
       "button",
       "control-panel-block__race-button",
       false,
-      undefined,
+      () => {
+        this.pressRaceBtn(
+          raceButton as HTMLButtonElement,
+          resetButton as HTMLButtonElement
+        );
+      },
       "race"
     );
     const resetButton = this.uiComponents.createElement(
       "button",
       "control-panel-block__reset-button",
       false,
-      undefined,
+      () => {
+        this.pressResetBtn(
+          raceButton as HTMLButtonElement,
+          resetButton as HTMLButtonElement
+        );
+      },
       "reset"
     );
     const generateCarsButton = this.uiComponents.createElement(
@@ -145,7 +193,7 @@ class Control {
       "control-panel-block__generate-button",
       false,
       () => {
-        this.pressGenerateBtn()
+        this.pressGenerateBtn();
       },
       "generate"
     );

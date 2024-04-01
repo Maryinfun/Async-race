@@ -48,8 +48,9 @@ export const baseValue: IBaseValue = {
   currentPagesNumber: 1,
   winnersPerPage: 10,
   currentWinnersPagesNumber: 1,
-  raceRecord: [],
-  winnersInfo: false,
+  raceRecord: null,
+  animation: [],
+  raceProgress: false,
   sortWay: "",
   carsCounter: 0,
 };

@@ -13,8 +13,7 @@ export type racingCarParams = {
   id: number;
   name: string;
   time: number;
-  animation: Animation;
-};
+} | null;
 
 export interface IBaseValue {
   idUpdated: string;
@@ -24,13 +23,14 @@ export interface IBaseValue {
   carsModelList: string[];
   chooseName: () => string;
   chooseColor: () => string;
-//   checkNextBtnDis: () => boolean;
+  //   checkNextBtnDis: () => boolean;
   tracksPerPage: number;
   currentPagesNumber: number;
   winnersPerPage: number;
   currentWinnersPagesNumber: number;
-  raceRecord: racingCarParams[];
-  winnersInfo: boolean;
+  raceRecord: racingCarParams;
+  animation: { id: number; carAnimation: Animation }[];
+  raceProgress: boolean;
   sortWay: string;
   carsCounter: number;
 }
