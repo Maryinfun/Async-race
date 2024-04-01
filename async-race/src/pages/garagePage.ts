@@ -2,6 +2,7 @@ import { UiComponents } from "../components/uiComponents";
 import "./garagePage.scss";
 import CarsList from "../components/carsList/carsList";
 import Control from "../components/control/control";
+import { baseValue } from "../assets/baseValue";
 
 class MainGaragePage {
   uiComponents: UiComponents;
@@ -20,14 +21,16 @@ class MainGaragePage {
     const carListWrapper: HTMLElement | null =
       document.querySelector(".car-list__wrapper");
     carListWrapper?.remove();
-    main.append(await this.carsList.render());
+    baseValue.carList = await this.carsList.render();
+    main.append(baseValue.carList);
   }
 
-  async render(body: HTMLElement) {
+  async render() {
     const main: HTMLElement = document.querySelector(".main") as HTMLElement;
-    main.append(this.control.render(), await this.carsList.render());
+    baseValue.carList = await this.carsList.render();
+    baseValue.control = this.control.render();
+    main.append(this.control.render(), baseValue.carList);
   }
-
 }
 
 export default MainGaragePage;

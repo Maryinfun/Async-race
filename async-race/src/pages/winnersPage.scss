@@ -2,22 +2,19 @@
   display: flex;
   flex-direction: column;
   background: aquamarine;
-  width: fit-content;
-}
-.table__column-names div {
-    width: 130px;
 }
 
-// .main__table div:last-child {
-//     width: 241px;
-// }
 .table__column-names {
-    display: flex;
+  display: flex;
+  justify-content: center;
 }
 .winner__wrap {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.winner__wrap div {    width: 130px;
-    width: 130px;
+.winner__wrap div,
+.table__column-names div {
+  max-width: 130px;
+  width: 100%;
 }

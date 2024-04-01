@@ -4,6 +4,8 @@ import { baseValue } from "../../assets/baseValue";
 import CarTrack from "./carTrack";
 
 class CarsList extends CarTrack {
+  
+
   async render() {
     const wrapper = this.uiComponents.createElement("div", "car-list__wrapper");
     if (wrapper.childNodes.length) {
@@ -52,6 +54,13 @@ class CarsList extends CarTrack {
       const carModel = this.renderTrack(car.id, car.color, car.name);
       carsWrapper.append(carModel);
     });
+
+    /*MODAL WINDOW WINNER*/
+    const modalWindow: HTMLElement = this.uiComponents.createElement(
+      "div",
+      "modal-window"
+    );
+    carsWrapper.append(modalWindow);
     wrapper.append(title, pagesNumber, carsWrapper);
 
     return wrapper;

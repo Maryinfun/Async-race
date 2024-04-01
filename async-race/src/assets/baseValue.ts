@@ -53,4 +53,8 @@ export const baseValue: IBaseValue = {
   raceProgress: false,
   sortWay: "",
   carsCounter: 0,
+  carList: null,
+  control: null,
+  paginationButtonsValue: [],
+  paginationSaveValue: [],
 };

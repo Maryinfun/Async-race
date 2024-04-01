@@ -14,12 +14,33 @@ class Control {
   }
 
   async pressRaceBtn(
+    createButton: HTMLButtonElement,
+    updateButton: HTMLButtonElement,
+    generateCarsButton: HTMLButtonElement,
     raceButton: HTMLButtonElement,
     resetButton: HTMLButtonElement
   ) {
+    const winnersButton: HTMLButtonElement = document.querySelector(
+      ".to-winners-button"
+    ) as HTMLButtonElement;
+    const prevButton: HTMLButtonElement = document.querySelector(
+      ".to-previous-page-button"
+    ) as HTMLButtonElement;
+    const nextButton: HTMLButtonElement = document.querySelector(
+      ".to-next-page-button"
+    ) as HTMLButtonElement;
+
+    baseValue.paginationSaveValue = [prevButton.disabled, nextButton.disabled];
+    winnersButton.disabled = true;
+    prevButton.disabled = true;
+    nextButton.disabled = true;
+    createButton.disabled = true;
+    updateButton.disabled = true;
+    generateCarsButton.disabled = true;
     raceButton.disabled = true;
     resetButton.disabled = true;
     baseValue.raceProgress = true;
+
     const raceTracks: NodeListOf<Element> =
       document.querySelectorAll(".race-track");
     const promises = [...raceTracks].map((raceTrack) =>
@@ -27,12 +48,21 @@ class Control {
     );
     await Promise.all(promises);
     resetButton.disabled = false;
+    winnersButton.disabled = false;
   }
 
   async pressResetBtn(
+    createButton: HTMLButtonElement,
+    generateCarsButton: HTMLButtonElement,
     raceButton: HTMLButtonElement,
     resetButton: HTMLButtonElement
   ) {
+    const prevButton: HTMLButtonElement = document.querySelector(
+      ".to-previous-page-button"
+    ) as HTMLButtonElement;
+    const nextButton: HTMLButtonElement = document.querySelector(
+      ".to-next-page-button"
+    ) as HTMLButtonElement;
     raceButton.disabled = true;
     resetButton.disabled = true;
     baseValue.raceProgress = false;
@@ -46,6 +76,10 @@ class Control {
     await Promise.all(promises);
     raceButton.disabled = false;
     resetButton.disabled = false;
+    createButton.disabled = false;
+    generateCarsButton.disabled = false;
+    CarTrack.showHideModal("hide");
+    [prevButton.disabled, nextButton.disabled] = baseValue.paginationSaveValue;
   }
 
   async pressCreateBtn(name: string, color: string) {
@@ -71,7 +105,7 @@ class Control {
   async pressGenerateBtn() {
     const garagePage = new MainGaragePage();
     try {
-      const carGenerateNumber: number = 5;
+      const carGenerateNumber: number = 100;
       for (let i = 0; i < carGenerateNumber; i++) {
         await createCar(baseValue.chooseName(), baseValue.chooseColor());
       }
@@ -170,6 +204,9 @@ class Control {
       false,
       () => {
         this.pressRaceBtn(
+          createButton as HTMLButtonElement,
+          updateButton as HTMLButtonElement,
+          generateCarsButton as HTMLButtonElement,
           raceButton as HTMLButtonElement,
           resetButton as HTMLButtonElement
         );
@@ -182,6 +219,8 @@ class Control {
       false,
       () => {
         this.pressResetBtn(
+          createButton as HTMLButtonElement,
+          generateCarsButton as HTMLButtonElement,
           raceButton as HTMLButtonElement,
           resetButton as HTMLButtonElement
         );

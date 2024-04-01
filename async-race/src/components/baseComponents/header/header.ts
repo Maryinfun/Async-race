@@ -2,7 +2,8 @@ import { UiComponents } from "../../uiComponents";
 import "./header.scss";
 import MainGaragePage from "../../../pages/garagePage";
 import MainWinnersPage from "../../../pages//winnersPage";
-import {baseValue} from "../../../assets/baseValue"
+import { baseValue } from "../../../assets/baseValue";
+import Control from "../../../components/control/control";
 
 export const addHeader = (body: HTMLElement) => {
   const headerElement = new UiComponents();
@@ -30,6 +31,13 @@ export const addHeader = (body: HTMLElement) => {
 
 export async function clickWinnersButton() {
   const winnersPagePart = new MainWinnersPage();
+  const prevButton: HTMLButtonElement = document.querySelector(
+    ".to-previous-page-button"
+  ) as HTMLButtonElement;
+  const nextButton: HTMLButtonElement = document.querySelector(
+    ".to-next-page-button"
+  ) as HTMLButtonElement;
+  baseValue.paginationButtonsValue = [prevButton.disabled, nextButton.disabled];
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;
   if (main?.childNodes) {
@@ -49,7 +57,13 @@ export async function clickWinnersButton() {
 }
 
 export function clickGarageButton() {
-  const garagePagePart = new MainGaragePage();
+  const prevButton: HTMLButtonElement = document.querySelector(
+    ".to-previous-page-button"
+  ) as HTMLButtonElement;
+  const nextButton: HTMLButtonElement = document.querySelector(
+    ".to-next-page-button"
+  ) as HTMLButtonElement;
+  [prevButton.disabled, nextButton.disabled] = baseValue.paginationButtonsValue;
 
   const main: HTMLElement = document.querySelector(".main") as HTMLElement;
   const garageBth: HTMLButtonElement = document.querySelector(
@@ -64,5 +78,8 @@ export function clickGarageButton() {
   }
   winnersBth.disabled = false;
   garageBth.disabled = true;
-  garagePagePart.render(main);
+  main.append(
+    baseValue.control as HTMLElement,
+    baseValue.carList as HTMLElement
+  );
 }

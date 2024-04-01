@@ -4,11 +4,22 @@ import { baseValue } from "../../assets/baseValue";
 import { UiComponents } from "../uiComponents";
 import { CarRaceProfile } from "../../types/types";
 import { drivingStatus, startStopEngine } from "../../api/engine";
+import { createWinner } from "../../api/winners";
 
 class CarTrack {
   uiComponents: UiComponents;
   constructor() {
     this.uiComponents = new UiComponents();
+  }
+
+  static showHideModal(action: "show" | "hide") {
+    const modalWindow: HTMLElement = document.querySelector(
+      ".modal-window"
+    ) as HTMLElement;
+    action === "show"
+      ? modalWindow.classList.add("show-modal")
+      : modalWindow.classList.remove("show-modal");
+    modalWindow.innerHTML = `THE WINNER IS ${baseValue.raceRecord?.name}`;
   }
 
   async pressRemoveBtn(id: number) {
@@ -77,6 +88,8 @@ class CarTrack {
           name: carName,
           time: +(racingTime / 1000).toFixed(2),
         };
+        CarTrack.showHideModal("show");
+        createWinner(id, 1, baseValue.raceRecord.time);
         console.log("ВЫВОДИМ МОДАЛКУ С РЕЗУЛЬТАТОМ");
       }
     } catch (error) {
@@ -109,40 +122,6 @@ class CarTrack {
     btnStart.disabled = false;
     btnSelect.disabled = false;
     btnRemove.disabled = false;
-
-    // const widthCar = 100;
-    // const car: HTMLElement = raceTrack.children[5].children[0] as HTMLElement;
-    // const carName = (raceTrack.children[4] as HTMLElement).innerText;
-    // const startPoint = "0px";
-    // const endPoint = `${+(raceTrack.children[5] as HTMLElement).offsetWidth - widthCar}px`;
-    // const racingTime: number = distance / velocity;
-    // const carAnimation: Animation = car.animate(
-    //   [{ left: startPoint }, { left: endPoint }],
-    //   {
-    //     duration: racingTime,
-    //     fill: "forwards",
-    //   }
-    // );
-    // baseValue.animation.push(carAnimation);
-    // btnStart.disabled = true;
-    // btnSelect.disabled = true;
-    // btnRemove.disabled = true;
-    // btnStop.disabled = false;
-    // try {
-    //   await drivingStatus(id);
-    //   if (!baseValue.raceRecord && baseValue.raceProgress) {
-    //     baseValue.raceRecord = {
-    //       id: +id,
-    //       name: carName,
-    //       time: +(racingTime / 1000).toFixed(2),
-    //     };
-    //     console.log("ВЫВОДИМ МОДАЛКУ С РЕЗУЛЬТАТОМ");
-    //   }
-    // } catch (error) {
-    //   const stoppedCarShiftLeft = 35;
-    //   car.style.left = `${car.getBoundingClientRect().left - stoppedCarShiftLeft}px`;
-    //   carAnimation.cancel();
-    // }
   }
 
   renderTrack(

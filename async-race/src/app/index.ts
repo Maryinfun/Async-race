@@ -18,7 +18,7 @@ class App {
   run() {
     addHeader;
     addMain;
-    this.mainGaragePage.render(this.body);
+    this.mainGaragePage.render();
     this.footer.render(this.body);
   }
 }

@@ -33,6 +33,10 @@ export interface IBaseValue {
   raceProgress: boolean;
   sortWay: string;
   carsCounter: number;
+  carList: HTMLElement | HTMLButtonElement | HTMLInputElement | null;
+  control: HTMLElement | HTMLButtonElement | HTMLInputElement | null;
+  paginationButtonsValue: boolean[];
+  paginationSaveValue: boolean[];
 }
 
 export type WinnersIdentifier = {
